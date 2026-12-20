@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-private="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fifth Floor · Interactive 3D Tour by beRiche Studios</title>
+<meta property="og:title" content="The Fifth Floor">
+<meta property="og:description" content="Interactive 3D Tour by beRiche Studios">
+<meta property="og:type" content="website">
+<meta name="description" content="Turn the building, open the fifth floor and walk through a furnished 3 BHK home in live 3D.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14100d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=261220213947">
+<script type="application/json" id="brand-public">{"title":"The Fifth Floor","place":"An interactive showcase by beRiche Studios","line":"Turn the building, lift off the roof and walk through a furnished 3 BHK home, morning to night.","home":"Signature 3 BHK home","credit":"Interactive 3D Tour by beRiche Studios","tab":"The Fifth Floor · Interactive 3D Tour by beRiche Studios"}</script>
+<script>document.documentElement.classList.add('js');(function(){var p=document.documentElement.dataset.private!=='0'&&!/[?&]public/.test(location.search),e=document.getElementById(p?'brand-private':'brand-public')||document.getElementById('brand-public');window.BRAND=JSON.parse(e.textContent);BRAND.private=p;document.title=BRAND.tab||BRAND.title+' · 3D tour';addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-brand]').forEach(function(n){n.textContent=BRAND[n.dataset.brand]})})})()</script>
+</head>
+<body>
+<main id="app">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="ghost" aria-hidden="true"></canvas>
+  <div id="veil"><p><span data-brand="title"></span><i class="bar"><i></i></i><small data-brand="credit"></small></p></div>
+
+  <header class="hud id"><strong data-brand="title"></strong><span data-brand="place"></span></header>
+  <nav class="hud tabs" aria-label="Views"><button type="button" id="outside">Exterior</button><button type="button" id="plan">5th floor</button><button type="button" id="terrace">Terrace</button></nav>
+  <div class="hud compass" role="img" aria-label="Compass">
+    <svg viewBox="-50 -50 100 100" width="60" height="60" aria-hidden="true">
+      <circle r="47"/>
+      <g id="rose"><path class="n" d="M0-40 5-26H-5Z"/><text y="-13">N</text><text x="20" y="5">E</text><text y="24">S</text><text x="-20" y="5">W</text>
+        <g id="sunmark"><circle class="sun" cy="-47" r="4.6"/></g></g>
+      <path class="me" d="M0-49 3.4-43H-3.4Z"/>
+    </svg>
+    <span id="heading">N 0°</span>
+  </div>
+
+  <section class="hud hero">
+    <h1 data-brand="title"></h1>
+    <p data-brand="line"></p>
+    <dl><div><dt>Floors</dt><dd>5</dd></div><div><dt>Residences</dt><dd>10</dd></div><div><dt>Signature home</dt><dd>1,475 <small>sft</small></dd></div></dl>
+    <p class="do"><button type="button" class="pill" id="explore">Explore the 5th floor</button><button type="button" class="line" id="tour" aria-pressed="false">Guided tour</button></p>
+  </section>
+
+  <nav class="hud" id="floors" aria-label="Floors">
+    <button type="button" data-floor="6" aria-label="Terrace">T</button><button type="button" data-floor="5" aria-label="5th floor">5</button><button type="button" data-floor="4" aria-label="4th floor">4</button><button type="button" data-floor="3" aria-label="3rd floor">3</button><button type="button" data-floor="2" aria-label="2nd floor">2</button><button type="button" data-floor="1" aria-label="1st floor">1</button>
+  </nav>
+  <aside class="hud" id="card" aria-live="polite"><button type="button" class="x" aria-label="Close">×</button><b></b><p></p><ul></ul><button type="button" class="pill"></button><button type="button" class="alt" hidden>See floor 5 furnished</button></aside>
+  <div id="spots"></div>
+
+  <p class="hud" id="room" aria-live="polite"></p>
+  <nav class="hud" id="bar" aria-label="Rooms"><button type="button" id="cutaway">3D cutaway</button><div id="list"></div><p id="shell">Builder finish, two homes on this floor</p><button type="button" id="next">Next room</button></nav>
+
+  <div class="hud tools"><button type="button" id="reel" aria-expanded="false" aria-controls="shapes">Film</button><button type="button" id="sound" role="switch" aria-checked="false">Sound</button>
+    <div id="shapes"><button type="button" data-shape="16x9">Wide, 16:9</button><button type="button" data-shape="9x16">Vertical, 9:16</button></div></div>
+  <div class="hud strip" role="group" aria-label="Time of day and lights">
+    <label class="time"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr">Time of day</span><input id="time" type="range" min="6.3" max="22" step="0.05" value="8.6"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="currentColor"/></svg><output id="clock">8:35 am</output></label>
+    <span class="keys">
+      <button type="button" role="switch" aria-checked="true" data-light="cove">Ceiling</button>
+      <button type="button" role="switch" aria-checked="true" data-light="spots">Spots</button>
+      <button type="button" role="switch" aria-checked="true" data-light="accent">Walls</button>
+      <button type="button" role="switch" aria-checked="true" data-light="pooja">Pooja</button>
+      <button type="button" role="switch" aria-checked="true" data-light="vanity">Mirrors</button>
+      <button type="button" role="switch" aria-checked="true" id="furn"><span>Furnished</span></button>
+    </span>
+  </div>
+  <div id="tag" role="status"></div>
+</main>
+
+<section id="why" hidden aria-live="polite">
+  <h2 id="why-title"></h2>
+  <p id="why-text"></p>
+  <p class="row"><button type="button" class="pill" id="retry">Retry 3D</button><button type="button" class="line" id="restart" hidden></button><span id="why-state" role="status"></span></p>
+  <details><summary>Technical details</summary><p id="why-more"></p><pre id="why-log"></pre><button type="button" class="line" id="why-copy">Copy details</button></details>
+</section>
+<section class="stills">
+  <h2 data-brand="title"></h2>
+  <p data-brand="place"></p>
+  <figure><img src="assets/stills/outside.jpg" alt="The building at sunset: five floors, red louvres and a planted street" width="1600" height="900" loading="lazy"><figcaption>The building at sunset</figcaption></figure>
+  <figure><img src="assets/stills/terrace.jpg" alt="Terrace lounge at night under string lights" width="1600" height="900" loading="lazy"><figcaption>Terrace lounge</figcaption></figure>
+  <figure><img src="assets/stills/plan.jpg" alt="The whole 3 BHK flat seen from above" width="1600" height="900" loading="lazy"><figcaption>The flat from above</figcaption></figure>
+  <figure><img src="assets/stills/living.jpg" alt="Living room with marble TV wall, sofa and lit ceiling" width="1600" height="900" loading="lazy"><figcaption>Living room</figcaption></figure>
+  <figure><img src="assets/stills/kitchen.jpg" alt="Sage green kitchen with a black chimney" width="1600" height="900" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+  <figure><img src="assets/stills/pooja.jpg" alt="Backlit picture of Lord Venkateswara and Goddess Lakshmi" width="1600" height="900" loading="lazy"><figcaption>Pooja room</figcaption></figure>
+  <figure><img src="assets/stills/lilac.jpg" alt="Lilac bedroom: bathroom door, study desk, window with the AC above, and the wardrobe wall" width="1600" height="900" loading="lazy"><figcaption>Lilac bedroom</figcaption></figure>
+  <figure><img src="assets/stills/blue.jpg" alt="Blue bedroom opening to the balcony" width="1600" height="900" loading="lazy"><figcaption>Blue bedroom</figcaption></figure>
+</section>
+<footer>Interactive 3D Tour by beRiche Studios · <a href="https://berichestudio.com">berichestudio.com</a></footer>
+<script>
+// Why 3D did not start, in plain words, and a way back. Works even when the main script never arrives. Nothing here is sent anywhere.
+(function () {
+  var S = sessionStorage, t0 = Date.now(), ua = navigator.userAgent, edge = /Edg\//.test(ua), chromium = /Chrome\//.test(ua), name = edge ? 'Edge' : chromium ? 'Chrome' : 'Your browser', timer;
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (k) { try { return S.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { v == null ? S.removeItem(k) : S.setItem(k, v); } catch (e) {} };
+  var V3 = window.V3 = { step: 'page opened', chip: '', kind: '', log: [], get: get, set: set };
+  V3.note = function (m) { V3.log.push(((Date.now() - t0) / 1000).toFixed(1) + 's  ' + m); if (V3.log.length > 40) V3.log.splice(8, 1); };
+  // asks for a small 3D surface and lets it go again: '' when it works, otherwise the browser's own reason
+  V3.probe = function () { var c = document.createElement('canvas'), m = '', g; c.addEventListener('webglcontextcreationerror', function (e) { m = e.statusMessage; }); if (!window.WebGL2RenderingContext) return 'no WebGL 2 in this browser'; try { g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: false }); } catch (e) { m = String(e); } if (!g) return m || 'refused without a reason'; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return ''; };
+  V3.read = function (m) { return /caused context loss|was blocked/i.test(m) ? 'paused' : /policy|command ?line/i.test(m) ? 'policy' : /no WebGL 2/i.test(m) ? 'old' : /= Disabled|BindToCurrentSequence/i.test(m) ? 'off' : 'busy'; };
+  // losses in the last three minutes
+  V3.losses = function (add) { var L = (get('losses') || '').split(',').filter(function (t) { return t && Date.now() - t < 180000; }); if (add) { L.push(Date.now()); set('losses', L.join()); } return L.length; };
+  V3.lite = get('lite') === '1' || V3.losses() > 1;
+  var again = ' This page keeps checking and opens 3D by itself as soon as it is back.', fresh = chromium ? ' To switch it back on, type ' + (edge ? 'edge' : 'chrome') + '://restart in the address bar. ' + name + ' closes and opens again with your tabs.' : ' Close all windows of this browser and open the page again.';
+  var WORDS = {
+    paused: [name + ' has paused 3D for now', 'The graphics chip in this computer restarted, so ' + name + ' is holding back 3D for a short while. This happens even when graphics acceleration is switched on. It usually ends within two minutes, and this page then opens 3D by itself.' + (chromium ? ' To get it back sooner, type ' + (edge ? 'edge' : 'chrome') + '://restart in the address bar. ' + name + ' closes and opens again with your tabs.' : '')],
+    off: [name + ' has 3D switched off right now', 'This often follows a restart of the graphics chip, even when graphics acceleration is switched on.' + fresh + again],
+    busy: ['3D could not start just now', 'The graphics chip is busy, or too many 3D pages are open. Close other 3D tabs or heavy programs, then press Retry 3D.' + again],
+    lost: ['The 3D view stopped', 'The graphics chip was reset more than once while the home was open. Retry 3D opens a lighter version.'],
+    policy: ['3D is blocked on this computer', 'The browser was set up to refuse 3D, usually by the company that manages the computer. Another browser or a phone will work.'],
+    old: ['This browser cannot show the 3D view', 'It needs WebGL 2. An up-to-date Chrome, Edge, Firefox or Safari has it.'],
+    file: ['Part of the 3D home did not arrive', 'The connection dropped while loading. Press Retry 3D to load it again.'],
+    error: ['The 3D view could not finish loading', 'Press Retry 3D to open a lighter version.']
+  };
+  V3.report = function () { return ['Result: ' + V3.kind + ' at "' + V3.step + '"', 'Time: ' + new Date().toString().slice(0, 33), 'Page: ' + (V3.build || (document.querySelector('script[type=module]') || {}).src || '').replace(/.*v=/, 'build '), 'Browser: ' + ua, 'Graphics: ' + (V3.chip || 'not reached'), 'Screen: ' + innerWidth + ' x ' + innerHeight + ' at ' + devicePixelRatio + ', memory ' + (navigator.deviceMemory || '?') + ' GB', 'Resets in 3 minutes: ' + V3.losses() + (V3.lite ? ', lighter version' : '')].concat(V3.log).join('\n'); };
+  V3.fail = function (kind, why) {
+    if (why) V3.note(why); V3.kind = kind; var w = WORDS[kind] || WORDS.error, r = document.documentElement; r.classList.remove('is-live'); r.classList.add('is-still'); $('why').hidden = false; $('why-title').textContent = w[0]; $('why-text').textContent = w[1]; $('why-log').textContent = V3.report();
+    $('why-more').textContent = kind === 'off' || kind === 'paused' ? 'Only if a full restart of the browser does not help: look in Settings, System, for "Use graphics acceleration when available".' : ''; var b = $('restart'); b.hidden = !(chromium && (kind === 'off' || kind === 'paused')); b.textContent = 'Copy ' + (edge ? 'edge' : 'chrome') + '://restart';
+    console.warn('[3D view] ' + V3.report()); clearInterval(timer); if (/paused|off|busy/.test(kind)) timer = setInterval(quiet, 6000);
+  };
+  var go = function () { clearInterval(timer); location.reload(); }, quiet = function () { if (document.hidden) return; var m = V3.probe(); if (!m) { set('losses'); go(); } else if (V3.read(m) !== V3.kind) V3.fail(V3.read(m), 'now: ' + m); };
+  addEventListener('focus', function () { if (/paused|off|busy/.test(V3.kind)) quiet(); });
+  var copy = function (t, b) { var o = b.textContent, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { prompt('Copy this', t); }); else prompt('Copy this', t); };
+  $('restart').onclick = function () { copy((edge ? 'edge' : 'chrome') + '://restart', this); }; $('why-copy').onclick = function () { copy(V3.report(), this); };
+  $('retry').onclick = function () {
+    var b = this, n = 0, st = $('why-state'); b.disabled = true; st.textContent = 'Checking'; if (/lost|error/.test(V3.kind)) set('lite', '1'); set('once');
+    (function ask() { var m = V3.probe(); if (!m) { st.textContent = 'Opening'; set('losses'); return go(); } if (++n < 4) return setTimeout(ask, 700); b.disabled = false; V3.fail(V3.read(m), 'retry refused: ' + m); st.textContent = 'Still refused at ' + new Date().toLocaleTimeString(); })();
+  };
+})();
+</script>
+<script type="module" src="app.js?v=261220213947" onerror="V3.fail('file','the main script did not load')"></script>
+</body>
+</html>
